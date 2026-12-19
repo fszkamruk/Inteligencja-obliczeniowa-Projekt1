@@ -4,17 +4,23 @@
 # source .venv/bin/activate
 
 import time
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from collections import deque
 import random
+from ruchy import swap, insert, invert, RUCHY, neighbors
+
+
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR / "data"
 
 
 cases = [
-    ("Przykład_TSP_29.xlsx", "Arkusz2", "B:AD", 29),
-    ("Dane_TSP_48.xlsx",     "dane",    "B:AW", 48),
-    ("Dane_TSP_76.xlsx",     "Arkusz1", "B:BY", 76),
-    ("Dane_TSP_127.xlsx",    "Dane",    "B:DX", 127),
+    (DATA_DIR / "Przykład_TSP_29.xlsx", "Arkusz2", "B:AD", 29),
+    (DATA_DIR / "Dane_TSP_48.xlsx",     "dane",    "B:AW", 48),
+    (DATA_DIR / "Dane_TSP_76.xlsx",     "Arkusz1", "B:BY", 76),
+    (DATA_DIR / "Dane_TSP_127.xlsx",    "Dane",    "B:DX", 127),
 ]
 
 matrices = []
@@ -37,23 +43,7 @@ def path_length(vec, matrix):
     return sum(matrix[vec[i]-1, vec[i+1]-1] for i in range(len(vec)-1)) + matrix[vec[-1]-1, vec[0]-1]
 
 
-def swap_move(route, i, j):
-    new = route.copy()
-    new[i], new[j] = new[j], new[i]
-    return new
 
-
-def invert_move(route, i, j):
-    new = route.copy()
-    new[i:j+1] = reversed(new[i:j+1])
-    return new
-
-
-def insert_move(route, i, j):
-    new = route.copy()
-    city = new.pop(i)
-    new.insert(j, city)
-    return new
 
 
 def move_key(move_name, i, j):
@@ -63,11 +53,7 @@ def move_key(move_name, i, j):
     return (i, j)
 
 
-def neighborhood(n, sample_size, rng):
-    all_pairs = [(i, j) for i in range(n) for j in range(i + 1, n)]
-    if sample_size is None or sample_size >= len(all_pairs):
-        return all_pairs
-    return rng.sample(all_pairs, sample_size)
+
 
 
 def TS(data, iterNum, tabu_length, stepsNum, moveFunction, move_name,
@@ -79,26 +65,28 @@ def TS(data, iterNum, tabu_length, stepsNum, moveFunction, move_name,
         rng.shuffle(s)
 
     best, best_len = s.copy(), path_length(s, data)
-    tabu = deque(maxlen=tabu_length)   
+    tabu = deque(maxlen=tabu_length)
 
+    all_moves = list(neighbors(n, move_name))                           
+    full = stepsNum is None or stepsNum >= len(all_moves)                
     for _ in range(iterNum):
         chosen, chosen_len, chosen_key = None, float("inf"), None
 
-        for (i, j) in neighborhood(n, stepsNum, rng):
+        candidates = all_moves if full else rng.sample(all_moves, stepsNum)  
+        for (i, j) in candidates:
             cand = moveFunction(s, i, j)
             f = path_length(cand, data)
             key = move_key(move_name, i, j)
 
-            
             if key in tabu and not (f < best_len):
                 continue
             if f < chosen_len:
                 chosen, chosen_len, chosen_key = cand, f, key
 
-        if chosen is None:             
+        if chosen is None:
             continue
 
-        s = chosen                     
+        s = chosen
         tabu.append(chosen_key)
         if chosen_len < best_len:
             best, best_len = s.copy(), chosen_len
@@ -106,7 +94,7 @@ def TS(data, iterNum, tabu_length, stepsNum, moveFunction, move_name,
 
 
 if __name__ == "__main__":
-    moves = {"swap": swap_move, "invert": invert_move, "insert": insert_move}
+    moves = {"swap": swap, "invert": invert, "insert": insert}
     N_TESTS = 5
     OUTPUT_FILE = "wyniki_TS.txt"
     results = []
@@ -122,7 +110,7 @@ if __name__ == "__main__":
         for j in range(N_TESTS):
             log(f"\n\n--- TEST {j+1} ---")
             for i, (path, sheet, cols, n) in enumerate(cases):
-                log(f"Case {i+1}: {path}, {sheet}, {cols}, {n}")
+                log(f"Case {i+1}: {path.name}, {sheet}, {cols}, {n}")
                 data = matrices[i]
                 steps = None if n == 29 else stepsNum    
                 for name, fn in moves.items():
@@ -136,7 +124,7 @@ if __name__ == "__main__":
                         results.append({
                             "test": j + 1,
                             "case": i + 1,
-                            "file": path,
+                            "file": path.name,
                             "sheet": sheet,
                             "cols": cols,
                             "n": n,
