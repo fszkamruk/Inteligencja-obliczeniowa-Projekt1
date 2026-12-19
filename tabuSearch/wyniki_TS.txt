@@ -1,0 +1,320 @@
+
+
+--- TEST 1 ---
+Case 1: Przykład_TSP_29.xlsx, Arkusz2, B:AD, 29
+  swap   tabu= 5  best=2238.00  czas=0.61 s
+  swap   tabu=10  best=2190.00  czas=0.61 s
+  swap   tabu=20  best=2035.00  czas=0.64 s
+  swap   tabu=50  best=2168.00  czas=0.67 s
+  invert tabu= 5  best=2034.00  czas=0.66 s
+  invert tabu=10  best=2034.00  czas=0.67 s
+  invert tabu=20  best=2034.00  czas=0.70 s
+  invert tabu=50  best=2020.00  czas=0.72 s
+  insert tabu= 5  best=2020.00  czas=0.63 s
+  insert tabu=10  best=2020.00  czas=0.64 s
+  insert tabu=20  best=2020.00  czas=0.65 s
+  insert tabu=50  best=2093.00  czas=0.70 s
+Case 2: Dane_TSP_48.xlsx, dane, B:AW, 48
+  swap   tabu= 5  best=13731.00  czas=0.76 s
+  swap   tabu=10  best=12938.00  czas=0.76 s
+  swap   tabu=20  best=13116.00  czas=0.77 s
+  swap   tabu=50  best=12993.00  czas=0.80 s
+  invert tabu= 5  best=10754.00  czas=0.79 s
+  invert tabu=10  best=10867.00  czas=0.85 s
+  invert tabu=20  best=10658.00  czas=0.95 s
+  invert tabu=50  best=10934.00  czas=0.84 s
+  insert tabu= 5  best=12700.00  czas=0.77 s
+  insert tabu=10  best=11759.00  czas=0.78 s
+  insert tabu=20  best=13067.00  czas=0.79 s
+  insert tabu=50  best=12037.00  czas=0.82 s
+Case 3: Dane_TSP_76.xlsx, Arkusz1, B:BY, 76
+  swap   tabu= 5  best=153417.83  czas=1.16 s
+  swap   tabu=10  best=148829.06  czas=1.18 s
+  swap   tabu=20  best=142750.97  czas=1.19 s
+  swap   tabu=50  best=143941.21  czas=1.50 s
+  invert tabu= 5  best=110630.98  czas=1.35 s
+  invert tabu=10  best=110224.91  czas=1.24 s
+  invert tabu=20  best=110326.84  czas=1.24 s
+  invert tabu=50  best=110580.68  czas=1.29 s
+  insert tabu= 5  best=124527.86  czas=1.20 s
+  insert tabu=10  best=116373.25  czas=1.22 s
+  insert tabu=20  best=126586.01  czas=1.23 s
+  insert tabu=50  best=121934.77  czas=1.27 s
+Case 4: Dane_TSP_127.xlsx, Dane, B:DX, 127
+  swap   tabu= 5  best=189377.55  czas=2.07 s
+  swap   tabu=10  best=189892.35  czas=2.11 s
+  swap   tabu=20  best=191147.61  czas=2.65 s
+  swap   tabu=50  best=186518.16  czas=2.66 s
+  invert tabu= 5  best=126779.71  czas=2.70 s
+  invert tabu=10  best=126533.76  czas=2.25 s
+  invert tabu=20  best=126272.21  czas=2.12 s
+  invert tabu=50  best=127111.55  czas=2.14 s
+  insert tabu= 5  best=157793.72  czas=2.03 s
+  insert tabu=10  best=157793.72  czas=2.41 s
+  insert tabu=20  best=162166.94  czas=2.70 s
+  insert tabu=50  best=162811.24  czas=2.57 s
+
+
+--- TEST 2 ---
+Case 1: Przykład_TSP_29.xlsx, Arkusz2, B:AD, 29
+  swap   tabu= 5  best=2501.00  czas=0.66 s
+  swap   tabu=10  best=2344.00  czas=0.69 s
+  swap   tabu=20  best=2176.00  czas=0.70 s
+  swap   tabu=50  best=2020.00  czas=0.74 s
+  invert tabu= 5  best=2123.00  czas=0.73 s
+  invert tabu=10  best=2068.00  czas=0.74 s
+  invert tabu=20  best=2026.00  czas=0.75 s
+  invert tabu=50  best=2033.00  czas=0.80 s
+  insert tabu= 5  best=2224.00  czas=0.68 s
+  insert tabu=10  best=2045.00  czas=0.70 s
+  insert tabu=20  best=2147.00  czas=0.71 s
+  insert tabu=50  best=2100.00  czas=0.75 s
+Case 2: Dane_TSP_48.xlsx, dane, B:AW, 48
+  swap   tabu= 5  best=13828.00  czas=0.80 s
+  swap   tabu=10  best=13340.00  czas=0.81 s
+  swap   tabu=20  best=14546.00  czas=0.82 s
+  swap   tabu=50  best=14288.00  czas=0.86 s
+  invert tabu= 5  best=10842.00  czas=0.85 s
+  invert tabu=10  best=10738.00  czas=0.86 s
+  invert tabu=20  best=10925.00  czas=0.87 s
+  invert tabu=50  best=10898.00  czas=0.91 s
+  insert tabu= 5  best=11359.00  czas=0.82 s
+  insert tabu=10  best=10899.00  czas=0.83 s
+  insert tabu=20  best=11419.00  czas=0.84 s
+  insert tabu=50  best=11291.00  czas=0.87 s
+Case 3: Dane_TSP_76.xlsx, Arkusz1, B:BY, 76
+  swap   tabu= 5  best=155376.75  czas=1.26 s
+  swap   tabu=10  best=142214.90  czas=1.23 s
+  swap   tabu=20  best=150817.26  czas=1.28 s
+  swap   tabu=50  best=153661.77  czas=1.67 s
+  invert tabu= 5  best=115619.04  czas=1.68 s
+  invert tabu=10  best=112848.49  czas=1.69 s
+  invert tabu=20  best=110520.48  czas=1.52 s
+  invert tabu=50  best=113755.23  czas=1.40 s
+  insert tabu= 5  best=121556.03  czas=1.31 s
+  insert tabu=10  best=124873.78  czas=1.32 s
+  insert tabu=20  best=130575.21  czas=1.33 s
+  insert tabu=50  best=136223.44  czas=1.37 s
+Case 4: Dane_TSP_127.xlsx, Dane, B:DX, 127
+  swap   tabu= 5  best=187126.11  czas=2.16 s
+  swap   tabu=10  best=180163.55  czas=2.14 s
+  swap   tabu=20  best=191263.70  czas=2.07 s
+  swap   tabu=50  best=183507.33  czas=2.06 s
+  invert tabu= 5  best=127751.81  czas=2.11 s
+  invert tabu=10  best=127053.80  czas=2.23 s
+  invert tabu=20  best=125284.13  czas=2.62 s
+  invert tabu=50  best=124328.74  czas=2.29 s
+  insert tabu= 5  best=183363.72  czas=2.03 s
+  insert tabu=10  best=178538.19  czas=2.04 s
+  insert tabu=20  best=178995.48  czas=2.30 s
+  insert tabu=50  best=179104.55  czas=2.10 s
+
+
+--- TEST 3 ---
+Case 1: Przykład_TSP_29.xlsx, Arkusz2, B:AD, 29
+  swap   tabu= 5  best=2128.00  czas=0.67 s
+  swap   tabu=10  best=2060.00  czas=0.68 s
+  swap   tabu=20  best=2046.00  czas=0.70 s
+  swap   tabu=50  best=2065.00  czas=0.75 s
+  invert tabu= 5  best=2068.00  czas=0.73 s
+  invert tabu=10  best=2068.00  czas=0.74 s
+  invert tabu=20  best=2026.00  czas=0.79 s
+  invert tabu=50  best=2020.00  czas=0.84 s
+  insert tabu= 5  best=2168.00  czas=0.73 s
+  insert tabu=10  best=2020.00  czas=0.74 s
+  insert tabu=20  best=2060.00  czas=0.76 s
+  insert tabu=50  best=2079.00  czas=0.80 s
+Case 2: Dane_TSP_48.xlsx, dane, B:AW, 48
+  swap   tabu= 5  best=14937.00  czas=0.98 s
+  swap   tabu=10  best=13984.00  czas=1.07 s
+  swap   tabu=20  best=14038.00  czas=1.09 s
+  swap   tabu=50  best=13938.00  czas=0.96 s
+  invert tabu= 5  best=10978.00  czas=0.93 s
+  invert tabu=10  best=10850.00  czas=0.94 s
+  invert tabu=20  best=10978.00  czas=0.98 s
+  invert tabu=50  best=10978.00  czas=1.18 s
+  insert tabu= 5  best=12287.00  czas=1.05 s
+  insert tabu=10  best=12820.00  czas=1.07 s
+  insert tabu=20  best=12902.00  czas=0.93 s
+  insert tabu=50  best=12850.00  czas=0.93 s
+Case 3: Dane_TSP_76.xlsx, Arkusz1, B:BY, 76
+  swap   tabu= 5  best=147523.36  czas=1.30 s
+  swap   tabu=10  best=154080.64  czas=1.30 s
+  swap   tabu=20  best=156028.62  czas=1.31 s
+  swap   tabu=50  best=162148.08  czas=1.35 s
+  invert tabu= 5  best=114317.80  czas=1.36 s
+  invert tabu=10  best=111637.79  czas=1.36 s
+  invert tabu=20  best=111992.39  czas=1.38 s
+  invert tabu=50  best=112999.30  czas=1.42 s
+  insert tabu= 5  best=129791.46  czas=1.36 s
+  insert tabu=10  best=128879.35  czas=1.32 s
+  insert tabu=20  best=132026.71  czas=1.34 s
+  insert tabu=50  best=128449.04  czas=1.36 s
+Case 4: Dane_TSP_127.xlsx, Dane, B:DX, 127
+  swap   tabu= 5  best=188421.57  czas=2.13 s
+  swap   tabu=10  best=185238.88  czas=2.12 s
+  swap   tabu=20  best=183960.26  czas=2.14 s
+  swap   tabu=50  best=182191.08  czas=2.18 s
+  invert tabu= 5  best=130616.63  czas=2.20 s
+  invert tabu=10  best=131856.80  czas=2.23 s
+  invert tabu=20  best=132044.33  czas=2.25 s
+  invert tabu=50  best=131737.99  czas=2.26 s
+  insert tabu= 5  best=158921.87  czas=2.16 s
+  insert tabu=10  best=158921.87  czas=2.33 s
+  insert tabu=20  best=156279.01  czas=2.19 s
+  insert tabu=50  best=159920.37  czas=2.16 s
+
+
+--- TEST 4 ---
+Case 1: Przykład_TSP_29.xlsx, Arkusz2, B:AD, 29
+  swap   tabu= 5  best=2613.00  czas=0.73 s
+  swap   tabu=10  best=2071.00  czas=0.89 s
+  swap   tabu=20  best=2055.00  czas=0.94 s
+  swap   tabu=50  best=2080.00  czas=0.86 s
+  invert tabu= 5  best=2047.00  czas=0.76 s
+  invert tabu=10  best=2047.00  czas=0.76 s
+  invert tabu=20  best=2047.00  czas=0.75 s
+  invert tabu=50  best=2020.00  czas=0.80 s
+  insert tabu= 5  best=2306.00  czas=0.69 s
+  insert tabu=10  best=2020.00  czas=0.70 s
+  insert tabu=20  best=2020.00  czas=0.71 s
+  insert tabu=50  best=2034.00  czas=0.83 s
+Case 2: Dane_TSP_48.xlsx, dane, B:AW, 48
+  swap   tabu= 5  best=14586.00  czas=1.05 s
+  swap   tabu=10  best=14165.00  czas=1.08 s
+  swap   tabu=20  best=14381.00  czas=0.86 s
+  swap   tabu=50  best=12944.00  czas=0.91 s
+  invert tabu= 5  best=10653.00  czas=0.91 s
+  invert tabu=10  best=10628.00  czas=0.99 s
+  invert tabu=20  best=10628.00  czas=1.17 s
+  invert tabu=50  best=10648.00  czas=1.22 s
+  insert tabu= 5  best=11958.00  czas=0.84 s
+  insert tabu=10  best=12041.00  czas=0.83 s
+  insert tabu=20  best=11342.00  czas=0.85 s
+  insert tabu=50  best=12087.00  czas=0.93 s
+Case 3: Dane_TSP_76.xlsx, Arkusz1, B:BY, 76
+  swap   tabu= 5  best=158749.71  czas=1.61 s
+  swap   tabu=10  best=157331.24  czas=1.61 s
+  swap   tabu=20  best=143704.66  czas=1.25 s
+  swap   tabu=50  best=146852.11  czas=1.27 s
+  invert tabu= 5  best=109129.36  czas=1.28 s
+  invert tabu=10  best=109588.34  czas=1.34 s
+  invert tabu=20  best=108874.84  czas=1.37 s
+  invert tabu=50  best=108605.47  czas=1.42 s
+  insert tabu= 5  best=134191.71  czas=1.32 s
+  insert tabu=10  best=132921.54  czas=1.25 s
+  insert tabu=20  best=133626.82  czas=1.26 s
+  insert tabu=50  best=124582.25  czas=1.30 s
+Case 4: Dane_TSP_127.xlsx, Dane, B:DX, 127
+  swap   tabu= 5  best=170199.75  czas=2.05 s
+  swap   tabu=10  best=165872.55  czas=2.05 s
+  swap   tabu=20  best=166038.75  czas=2.36 s
+  swap   tabu=50  best=167135.61  czas=2.78 s
+  invert tabu= 5  best=125763.34  czas=2.73 s
+  invert tabu=10  best=125909.66  czas=2.74 s
+  invert tabu=20  best=125894.75  czas=2.73 s
+  invert tabu=50  best=127639.51  czas=2.62 s
+  insert tabu= 5  best=150704.11  czas=2.05 s
+  insert tabu=10  best=150258.02  czas=2.67 s
+  insert tabu=20  best=150961.68  czas=2.61 s
+  insert tabu=50  best=151878.05  czas=2.69 s
+
+
+--- TEST 5 ---
+Case 1: Przykład_TSP_29.xlsx, Arkusz2, B:AD, 29
+  swap   tabu= 5  best=2199.00  czas=0.80 s
+  swap   tabu=10  best=2319.00  czas=0.89 s
+  swap   tabu=20  best=2284.00  czas=0.94 s
+  swap   tabu=50  best=2071.00  czas=0.94 s
+  invert tabu= 5  best=2039.00  czas=0.94 s
+  invert tabu=10  best=2020.00  czas=0.94 s
+  invert tabu=20  best=2026.00  czas=0.96 s
+  invert tabu=50  best=2020.00  czas=1.01 s
+  insert tabu= 5  best=2080.00  czas=0.89 s
+  insert tabu=10  best=2020.00  czas=0.89 s
+  insert tabu=20  best=2034.00  czas=0.91 s
+  insert tabu=50  best=2045.00  czas=0.96 s
+Case 2: Dane_TSP_48.xlsx, dane, B:AW, 48
+  swap   tabu= 5  best=12223.00  czas=0.84 s
+  swap   tabu=10  best=11399.00  czas=0.84 s
+  swap   tabu=20  best=11592.00  czas=0.86 s
+  swap   tabu=50  best=11730.00  czas=0.90 s
+  invert tabu= 5  best=10871.00  czas=0.89 s
+  invert tabu=10  best=11019.00  czas=0.89 s
+  invert tabu=20  best=11019.00  czas=0.90 s
+  invert tabu=50  best=10834.00  czas=0.94 s
+  insert tabu= 5  best=12567.00  czas=0.86 s
+  insert tabu=10  best=12605.00  czas=0.87 s
+  insert tabu=20  best=12965.00  czas=1.04 s
+  insert tabu=50  best=11427.00  czas=1.15 s
+Case 3: Dane_TSP_76.xlsx, Arkusz1, B:BY, 76
+  swap   tabu= 5  best=152465.96  czas=1.59 s
+  swap   tabu=10  best=147948.44  czas=1.59 s
+  swap   tabu=20  best=150667.90  czas=1.66 s
+  swap   tabu=50  best=141879.16  czas=1.63 s
+  invert tabu= 5  best=112105.62  czas=1.28 s
+  invert tabu=10  best=112006.26  czas=1.28 s
+  invert tabu=20  best=112082.17  czas=1.29 s
+  invert tabu=50  best=111263.57  czas=1.33 s
+  insert tabu= 5  best=134894.32  czas=1.23 s
+  insert tabu=10  best=136034.51  czas=1.24 s
+  insert tabu=20  best=140324.94  czas=1.27 s
+  insert tabu=50  best=128330.08  czas=1.29 s
+Case 4: Dane_TSP_127.xlsx, Dane, B:DX, 127
+  swap   tabu= 5  best=174200.08  czas=2.02 s
+  swap   tabu=10  best=176677.14  czas=2.09 s
+  swap   tabu=20  best=183981.32  czas=2.19 s
+  swap   tabu=50  best=177641.40  czas=2.14 s
+  invert tabu= 5  best=126148.11  czas=2.09 s
+  invert tabu=10  best=124471.95  czas=2.11 s
+  invert tabu=20  best=127133.15  czas=2.12 s
+  invert tabu=50  best=127297.03  czas=2.16 s
+  insert tabu= 5  best=158976.21  czas=2.06 s
+  insert tabu=10  best=164850.70  czas=2.07 s
+  insert tabu=20  best=164932.54  czas=2.09 s
+  insert tabu=50  best=156190.86  czas=2.12 s
+
+
+--- NAJLEPSZE WYNIKI ---
+Test 1, Case 1: 2020.00 (invert, tabu=50)
+  trasa: [24, 8, 27, 23, 7, 25, 19, 11, 22, 14, 17, 18, 15, 4, 10, 20, 2, 3, 29, 26, 5, 9, 12, 6, 28, 1, 21, 13, 16]
+Test 1, Case 2: 10658.00 (invert, tabu=20)
+  trasa: [12, 20, 47, 11, 23, 14, 25, 13, 21, 32, 39, 48, 5, 42, 24, 10, 45, 35, 4, 26, 2, 29, 34, 41, 16, 22, 3, 40, 1, 8, 9, 38, 31, 44, 18, 7, 28, 6, 37, 19, 27, 17, 43, 30, 36, 46, 33, 15]
+Test 1, Case 3: 110224.91 (invert, tabu=10)
+  trasa: [17, 18, 37, 36, 35, 38, 39, 34, 33, 32, 31, 20, 19, 30, 29, 26, 27, 28, 43, 42, 54, 53, 52, 49, 50, 51, 66, 65, 56, 55, 58, 59, 60, 40, 41, 61, 62, 57, 63, 64, 72, 73, 71, 70, 67, 68, 69, 47, 48, 44, 45, 46, 24, 25, 21, 22, 23, 1, 76, 75, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 74, 15, 16]
+Test 1, Case 4: 126272.21 (invert, tabu=20)
+  trasa: [119, 63, 82, 83, 102, 101, 98, 97, 123, 28, 122, 32, 29, 33, 25, 26, 27, 31, 12, 14, 37, 35, 36, 41, 30, 34, 38, 39, 42, 43, 40, 44, 45, 103, 95, 93, 127, 107, 111, 112, 94, 46, 48, 53, 118, 49, 47, 55, 124, 52, 56, 5, 121, 57, 54, 51, 2, 50, 115, 13, 120, 7, 1, 16, 15, 108, 20, 17, 21, 18, 77, 79, 80, 78, 76, 117, 81, 126, 84, 75, 69, 70, 71, 68, 74, 73, 67, 8, 72, 19, 24, 23, 22, 4, 6, 106, 105, 114, 9, 11, 10, 3, 116, 90, 60, 59, 62, 61, 91, 58, 64, 100, 66, 113, 65, 99, 92, 89, 125, 104, 110, 85, 86, 88, 87, 109, 96]
+Test 2, Case 1: 2020.00 (swap, tabu=50)
+  trasa: [20, 10, 4, 15, 18, 17, 14, 22, 11, 19, 25, 7, 23, 27, 8, 24, 16, 13, 21, 1, 28, 6, 12, 9, 5, 26, 29, 3, 2]
+Test 2, Case 2: 10738.00 (invert, tabu=10)
+  trasa: [41, 34, 3, 40, 15, 12, 11, 23, 13, 14, 25, 48, 5, 29, 2, 42, 26, 4, 35, 45, 10, 24, 32, 39, 21, 47, 20, 33, 46, 36, 30, 43, 17, 27, 19, 37, 6, 28, 7, 18, 44, 31, 38, 9, 8, 1, 22, 16]
+Test 2, Case 3: 110520.48 (invert, tabu=20)
+  trasa: [27, 28, 29, 30, 31, 19, 20, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 74, 15, 16, 17, 18, 37, 36, 35, 32, 33, 34, 39, 38, 40, 41, 60, 59, 61, 62, 58, 55, 56, 57, 63, 64, 73, 72, 71, 65, 66, 51, 52, 53, 54, 42, 43, 49, 50, 67, 70, 68, 69, 47, 48, 44, 45, 46, 24, 25, 21, 22, 23, 1, 75, 76, 2, 3, 4, 26]
+Test 2, Case 4: 124328.74 (invert, tabu=50)
+  trasa: [119, 63, 102, 101, 83, 82, 126, 81, 84, 117, 78, 76, 75, 69, 70, 71, 68, 67, 73, 74, 80, 79, 77, 18, 72, 8, 19, 17, 21, 20, 108, 15, 6, 114, 105, 106, 23, 4, 22, 24, 9, 11, 3, 116, 90, 60, 59, 62, 61, 91, 58, 64, 113, 100, 10, 13, 115, 120, 7, 1, 16, 14, 12, 31, 27, 30, 41, 37, 36, 35, 2, 51, 50, 5, 121, 57, 54, 45, 103, 44, 40, 43, 39, 34, 42, 38, 26, 25, 33, 28, 122, 29, 32, 98, 97, 123, 95, 93, 127, 107, 111, 112, 94, 46, 118, 48, 53, 49, 47, 56, 52, 124, 55, 66, 65, 99, 92, 89, 125, 104, 85, 86, 88, 87, 110, 109, 96]
+Test 3, Case 1: 2020.00 (invert, tabu=50)
+  trasa: [18, 17, 14, 22, 11, 19, 25, 7, 23, 27, 8, 24, 16, 13, 21, 1, 28, 6, 12, 9, 5, 26, 29, 3, 2, 20, 10, 4, 15]
+Test 3, Case 2: 10850.00 (invert, tabu=10)
+  trasa: [27, 17, 43, 30, 36, 46, 33, 20, 12, 15, 40, 23, 11, 47, 21, 13, 14, 25, 39, 32, 48, 5, 42, 24, 10, 45, 35, 4, 26, 2, 29, 41, 34, 3, 22, 16, 1, 8, 9, 38, 31, 44, 18, 7, 28, 6, 37, 19]
+Test 3, Case 3: 111637.79 (invert, tabu=10)
+  trasa: [51, 56, 55, 52, 53, 49, 50, 67, 70, 68, 69, 47, 48, 44, 45, 46, 24, 22, 23, 76, 75, 2, 1, 21, 25, 26, 27, 54, 42, 43, 28, 29, 30, 31, 19, 20, 5, 4, 3, 6, 7, 8, 9, 10, 11, 12, 13, 14, 74, 15, 16, 17, 18, 37, 36, 35, 32, 33, 34, 38, 39, 40, 41, 60, 59, 58, 57, 61, 62, 63, 64, 73, 72, 71, 65, 66]
+Test 3, Case 4: 130616.63 (invert, tabu=5)
+  trasa: [46, 112, 111, 107, 94, 93, 127, 95, 123, 98, 97, 28, 122, 33, 32, 29, 25, 26, 38, 42, 39, 34, 43, 30, 41, 12, 14, 37, 36, 35, 40, 44, 103, 45, 54, 57, 51, 121, 56, 124, 52, 5, 50, 115, 13, 2, 16, 1, 7, 120, 10, 3, 11, 9, 114, 105, 6, 15, 106, 24, 23, 108, 20, 4, 22, 21, 17, 19, 72, 8, 67, 73, 74, 18, 77, 79, 31, 27, 80, 78, 117, 84, 81, 126, 82, 83, 101, 102, 63, 119, 69, 75, 76, 68, 71, 70, 109, 96, 88, 87, 86, 85, 110, 59, 62, 60, 116, 90, 61, 91, 100, 58, 64, 113, 125, 104, 92, 89, 99, 65, 66, 55, 47, 53, 48, 118, 49]
+Test 4, Case 1: 2020.00 (invert, tabu=50)
+  trasa: [5, 9, 12, 6, 28, 1, 21, 13, 16, 24, 8, 27, 23, 7, 25, 19, 11, 22, 14, 17, 18, 15, 4, 10, 20, 2, 3, 29, 26]
+Test 4, Case 2: 10628.00 (invert, tabu=10)
+  trasa: [30, 36, 46, 33, 20, 47, 21, 32, 39, 48, 5, 42, 24, 10, 45, 35, 4, 26, 2, 29, 34, 41, 16, 22, 3, 23, 14, 25, 13, 11, 12, 15, 40, 9, 1, 8, 38, 31, 44, 18, 7, 28, 6, 37, 19, 27, 17, 43]
+Test 4, Case 3: 108605.47 (invert, tabu=50)
+  trasa: [26, 27, 28, 43, 42, 54, 53, 52, 55, 56, 57, 58, 59, 60, 41, 61, 62, 63, 64, 73, 72, 71, 65, 66, 51, 49, 50, 67, 70, 68, 69, 47, 48, 44, 45, 46, 24, 25, 21, 22, 23, 1, 75, 76, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 74, 14, 15, 16, 17, 18, 37, 36, 38, 39, 40, 34, 35, 33, 32, 29, 30, 31, 19, 20]
+Test 4, Case 4: 125763.34 (invert, tabu=5)
+  trasa: [60, 59, 62, 61, 91, 58, 64, 100, 10, 115, 13, 120, 114, 105, 12, 14, 16, 1, 7, 2, 51, 50, 5, 121, 57, 54, 44, 45, 103, 95, 123, 97, 98, 127, 93, 107, 111, 112, 94, 46, 48, 118, 53, 49, 47, 56, 124, 52, 55, 66, 65, 113, 125, 89, 92, 99, 104, 110, 85, 86, 87, 88, 109, 96, 119, 63, 102, 101, 83, 82, 126, 81, 84, 117, 32, 29, 25, 33, 28, 122, 38, 39, 42, 34, 43, 40, 35, 37, 36, 41, 30, 26, 27, 31, 79, 80, 78, 76, 75, 69, 70, 71, 68, 67, 73, 74, 77, 18, 72, 8, 19, 22, 4, 108, 24, 23, 21, 17, 20, 15, 106, 6, 11, 9, 3, 90, 116]
+Test 5, Case 1: 2020.00 (invert, tabu=10)
+  trasa: [13, 16, 24, 8, 27, 23, 7, 25, 19, 11, 22, 14, 17, 18, 15, 4, 10, 20, 2, 3, 29, 26, 5, 9, 12, 6, 28, 1, 21]
+Test 5, Case 2: 10834.00 (invert, tabu=50)
+  trasa: [39, 48, 5, 42, 24, 10, 45, 35, 4, 26, 2, 29, 34, 41, 16, 22, 1, 8, 9, 38, 31, 44, 18, 7, 6, 37, 19, 27, 17, 43, 30, 28, 36, 46, 33, 20, 12, 15, 40, 3, 11, 23, 14, 25, 13, 47, 21, 32]
+Test 5, Case 3: 111263.57 (invert, tabu=50)
+  trasa: [18, 17, 11, 16, 15, 74, 14, 13, 12, 10, 9, 8, 7, 6, 5, 30, 31, 19, 20, 4, 3, 2, 75, 76, 1, 23, 22, 21, 25, 24, 46, 45, 44, 48, 47, 69, 68, 70, 67, 50, 49, 53, 27, 26, 29, 32, 33, 28, 43, 42, 54, 52, 56, 55, 51, 66, 65, 71, 72, 73, 64, 63, 62, 61, 57, 58, 59, 60, 41, 40, 39, 38, 34, 35, 36, 37]
+Test 5, Case 4: 124471.95 (invert, tabu=10)
+  trasa: [22, 17, 21, 72, 8, 67, 73, 74, 68, 71, 70, 69, 75, 81, 84, 117, 78, 76, 77, 18, 79, 80, 31, 27, 30, 26, 25, 33, 29, 32, 28, 122, 38, 39, 42, 34, 43, 40, 35, 37, 36, 41, 14, 12, 16, 1, 7, 2, 51, 44, 103, 45, 54, 57, 121, 50, 5, 56, 52, 124, 66, 55, 47, 49, 53, 48, 118, 46, 94, 112, 111, 107, 127, 93, 95, 123, 97, 98, 101, 102, 83, 82, 126, 63, 119, 96, 109, 88, 87, 86, 85, 110, 104, 99, 92, 89, 65, 113, 125, 59, 90, 116, 60, 62, 61, 91, 58, 64, 100, 3, 10, 13, 115, 120, 105, 114, 11, 9, 24, 108, 6, 106, 15, 20, 4, 23, 19]
+
+Zapisano do wyniki_TS.txt
