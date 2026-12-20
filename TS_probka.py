@@ -3,6 +3,7 @@
 # python3 -m venv .venv
 # source .venv/bin/activate
 
+import os
 import time
 from pathlib import Path
 import numpy as np
@@ -127,15 +128,15 @@ def TS(data, iterNum, tabu_length, stepsNum, moveFunction, move_name,
 
 if __name__ == "__main__":
     moves = {"swap": swap, "invert": invert, "insert": insert}
-    N_TESTS = 5
-    OUTPUT_FILE = "wyniki_TS_probka.txt"
+    N_TESTS = int(os.environ.get("N_TESTS", "5"))
+    OUTPUT_FILE = BASE_DIR / os.environ.get("OUTPUT_FILE", "wyniki_TS_probka.txt")
     results = []
 
 
-     # ===================== EKSPERYMENTY =====================
+    # ===================== EKSPERYMENTY =====================
     # Każdy blok bada JEDEN parametr, resztę trzyma na wartościach domyślnych.
     # Dla 29 miast próbka nie ma sensu (całe sąsiedztwo), więc tam steps=None.
-    # Blok "tabu" bada tabu, "iter" liczbę iteracji, "probka" rozmiar próbki.
+    # Bloki: "tabu", "iter", "probka", "start", "ruch".
     def eksperymenty():
         for j in range(N_TESTS):
             for i, (path, sheet, cols, n) in enumerate(cases):
@@ -143,39 +144,45 @@ if __name__ == "__main__":
 
                 for tabu_len in tabu_length:                       # blok 1: tabu
                     yield (j, i, n, "tabu", tabu_len,
-                           (ITER_DEF, tabu_len, steps_def, START_DEF))
+                           (ITER_DEF, tabu_len, steps_def, START_DEF, RUCH_DEF))
                 for it in iterNums:                                # blok 2: iteracje
                     yield (j, i, n, "iter", it,
-                           (it, TABU_DEF, steps_def, START_DEF))
+                           (it, TABU_DEF, steps_def, START_DEF, RUCH_DEF))
                 if n != 29:
                     for st in stepsNums:                           # blok 3: próbka
                         yield (j, i, n, "probka", st,
-                               (ITER_DEF, TABU_DEF, st, START_DEF))
+                               (ITER_DEF, TABU_DEF, st, START_DEF, RUCH_DEF))
                 for sm in startModes:                              # blok 4: start
                     yield (j, i, n, "start", sm,
-                           (ITER_DEF, TABU_DEF, steps_def, sm))
+                           (ITER_DEF, TABU_DEF, steps_def, sm, RUCH_DEF))
+                for mv in moves:                                   # blok 5: ruch
+                    yield (j, i, n, "ruch", mv,
+                           (ITER_DEF, TABU_DEF, steps_def, START_DEF, mv))
 
 
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as out:
+    with open(OUTPUT_FILE, "a", encoding="utf-8") as out:
 
         def log(text=""):
             """drukuje na ekran i zapisuje do pliku"""
             print(text)
             out.write(text + "\n")
-            out.flush()   
+            out.flush()
 
-        for (j, i, n, param, wartosc, (it, tabu_len, steps, smode)) in eksperymenty(): 
+        log(f"\n\n=== NOWY PRZEBIEG ({time.strftime('%Y-%m-%d %H:%M:%S')}) "
+            f"testy={N_TESTS} ===")
+
+        for (j, i, n, param, wartosc, (it, tabu_len, steps, smode, ruch)) in eksperymenty():
             data = matrices[i]
             start = time.perf_counter()
             best_route, best_len = TS(data, it, tabu_len, steps,
-                                      moves[RUCH_DEF], RUCH_DEF,
+                                      moves[ruch], ruch,
                                       start_mode=smode, seed=SEED + j)
             elapsed = time.perf_counter() - start
-            log(f"test={j+1} n={n:3d} {param:6s}={str(wartosc):>6}  "
-                f"best={best_len:.2f}  czas={elapsed:.2f} s")
+            log(f"test={j+1} n={n:3d} {param:6s}={str(wartosc):>7} "
+                f"ruch={ruch:6s} best={best_len:.2f}  czas={elapsed:.2f} s")
             results.append({
                 "test": j + 1, "n": n, "param": param, "value": wartosc,
-                "best_len": best_len, "time_s": elapsed,
+                "ruch": ruch, "best_len": best_len, "time_s": elapsed,
                 "best_route": best_route,
             })
 
@@ -183,7 +190,7 @@ if __name__ == "__main__":
         # --- PODSUMOWANIE: min / średnia / średni czas dla każdej konfiguracji ---
         log("\n\n--- PODSUMOWANIE (min / srednia / sr. czas) ---")
         for n in sorted({r["n"] for r in results}):
-            for param in ["tabu", "iter", "probka", "start"]:
+            for param in ["tabu", "iter", "probka", "start", "ruch"]:
                 wartosci = sorted({r["value"] for r in results
                    if r["n"] == n and r["param"] == param}, key=str)
                 for w in wartosci:
@@ -192,7 +199,7 @@ if __name__ == "__main__":
                     dl = [r["best_len"] for r in sub]
                     tm = [r["time_s"] for r in sub]
                     best = min(sub, key=lambda r: r["best_len"])
-                    log(f"n={n:3d} {param:6s}={str(w):>6}  min={min(dl):.2f}  "
+                    log(f"n={n:3d} {param:6s}={str(w):>7}  min={min(dl):.2f}  "
                         f"srednia={sum(dl)/len(dl):.2f}  sr.czas={sum(tm)/len(tm):.2f} s")
                     log(f"   najlepsza trasa: {best['best_route']}")
 
