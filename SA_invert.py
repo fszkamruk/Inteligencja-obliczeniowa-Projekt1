@@ -4,25 +4,11 @@ import random
 import time
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-def load_distance_matrix(filepath: str) -> pd.DataFrame:
-    arkusze = {
-        "Przykład_TSP_29.xlsx": ("Arkusz2", 29),
-        "Dane_TSP_48.xlsx": ("dane", 48),
-        "Dane_TSP_76.xlsx": ("Arkusz1", 76),
-        "Dane_TSP_127.xlsx": ("Dane", 127),
-    }
-    arkusz, n = arkusze[filepath]
+from ruchy import RUCHY
+from wspolne import load_distance_matrix, tour_length
 
-    df = pd.read_excel(filepath, sheet_name=arkusz, index_col=0, nrows=n, usecols=range(n + 1))
-    df = df.fillna(0)
-
-    df.index = df.index.astype(int)
-    df.columns = df.columns.astype(int)
-
-    return df
 
 def nearest_neighbor(d: pd.DataFrame, start: int):
 
@@ -44,36 +30,33 @@ def nearest_neighbor(d: pd.DataFrame, start: int):
 
     return trasa
 
+
 def invert_neighbor(tour: list[int], rng: random.Random):
-     # Generuje sąsiada s'
+    # Generuje sąsiada s'
     n = len(tour)
     if n < 2:
         return tour.copy()
 
     i, j = sorted(rng.sample(range(n), 2))
-    neighbor = tour.copy()
-    neighbor[i : j + 1] = reversed(neighbor[i : j + 1])
-    return neighbor
-
-
-def tour_length(tour: list[int], pos_map: dict[int, int], dist_mat: np.ndarray):  # pos_map: słownik: numer miasta -> indeks
-    idxs = [pos_map[city] for city in tour]
-    total = 0.0
-    for k in range(len(idxs) - 1):
-        total += dist_mat[idxs[k], idxs[k + 1]]
-    total += dist_mat[idxs[-1], idxs[0]]
-    return float(total)
+    return RUCHY["invert"](tour, i, j)
 
 
 # funkcja algorytmu symulowanego wyżarzania (SA)
-def simulated_annealing(trasa_poczatkowa: list[int], dist_mat: np.ndarray,pos_map: dict[int, int],
-T0: float, alpha: float, L: int,Tmin: float,seed: int,):
+def simulated_annealing(
+    trasa_poczatkowa: list[int],
+    d: pd.DataFrame,
+    T0: float,
+    alpha: float,
+    L: int,
+    Tmin: float,
+    seed: int,
+):
 
     rng = random.Random(seed)
 
     T = T0
     s = trasa_poczatkowa.copy()
-    f_s = tour_length(s, pos_map, dist_mat)
+    f_s = tour_length(s, d)
 
     best = s.copy()
     f_best = f_s
@@ -83,7 +66,7 @@ T0: float, alpha: float, L: int,Tmin: float,seed: int,):
     while T > Tmin:
         for i in range(L):
             s_prim = invert_neighbor(s, rng)
-            f_s_prim = tour_length(s_prim, pos_map, dist_mat)
+            f_s_prim = tour_length(s_prim, d)
 
             delta = f_s_prim - f_s
             if delta <= 0 or rng.random() < math.exp(-delta / T):
@@ -94,10 +77,11 @@ T0: float, alpha: float, L: int,Tmin: float,seed: int,):
                     best = s.copy()
                     f_best = f_s
 
-        T = alpha * T #zmniejsza temperaturę po L próbach
+        T = alpha * T  # zmniejsza temperaturę po L próbach
 
-    elapsed = time.perf_counter() - start_time # całkowity czas działania pętli
+    elapsed = time.perf_counter() - start_time  # całkowity czas działania pętli
     return best, f_best, elapsed
+
 
 # Zwraca najlepszą trasę, długość i czas działania
 
@@ -111,22 +95,27 @@ def main():
     seeds = [42, 123, 999]
 
     df = load_distance_matrix(filepath)
-    dist_mat = df.to_numpy(dtype=float)
-    pos_map = {int(city): idx for idx, city in enumerate(df.index)}  # Mapowanie etykiet miast na indeksy
 
     start_city = int(df.index[0])
     s0 = nearest_neighbor(df, start_city)
-    f_s0 = tour_length(s0, pos_map, dist_mat)
+    f_s0 = tour_length(s0, df)
 
     print(f"Instancja: {filepath} (n={len(df)}), start NN={f_s0:.2f}")
     print(f"Parametry SA: T0={T0}, alpha={alpha}, L={L}, Tmin={Tmin}\n")
 
-    records = [] # Lista na słowniki z wynikami uruchomień
+    records = []  # Lista na słowniki z wynikami uruchomień
     for run_idx, seed in enumerate(seeds, start=1):
-        best_tour, best_len, elapsed = simulated_annealing(trasa_poczatkowa=s0, dist_mat=dist_mat, pos_map=pos_map, T0=T0,alpha=alpha, L=L, Tmin=Tmin, seed=seed,
+        best_tour, best_len, elapsed = simulated_annealing(
+            trasa_poczatkowa=s0,
+            d=df,
+            T0=T0,
+            alpha=alpha,
+            L=L,
+            Tmin=Tmin,
+            seed=seed,
         )
 
-        verified_len = tour_length(best_tour, pos_map, dist_mat)
+        verified_len = tour_length(best_tour, df)
 
         zapis = {
             "run": run_idx,
