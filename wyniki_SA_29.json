@@ -3,7 +3,7 @@
     "run": 1,
     "seed": 42,
     "best_length": 2028.0,
-    "time_sec": 1.645802,
+    "time_sec": 6.709626,
     "best_tour": [
       23,
       27,
@@ -40,7 +40,7 @@
     "run": 2,
     "seed": 123,
     "best_length": 2028.0,
-    "time_sec": 1.682658,
+    "time_sec": 5.394389,
     "best_tour": [
       16,
       24,
@@ -77,7 +77,7 @@
     "run": 3,
     "seed": 999,
     "best_length": 2035.0,
-    "time_sec": 1.636239,
+    "time_sec": 5.007892,
     "best_tour": [
       19,
       11,
