@@ -1,0 +1,17 @@
+instancja;algorytm;parametr;wartość;min;średnia;odch. std;czas [s];gap min [%]
+TSP_29;GA;selekcja;turniej;2020.0;2050.0;21.58;1.117;-0.69
+TSP_29;GA;selekcja;ruletka_1f;2447.0;2727.7;212.04;1.449;20.3
+TSP_29;GA;selekcja;ruletka_fmax;2256.0;2389.3;95.26;1.623;10.91
+TSP_29;GA;selekcja;ranking;2470.0;2763.6;142.43;2.836;21.44
+TSP_48;GA;selekcja;turniej;10993.0;11222.8;218.16;1.259;0.5
+TSP_48;GA;selekcja;ruletka_1f;19204.0;23007.4;1968.49;1.603;75.57
+TSP_48;GA;selekcja;ruletka_fmax;15630.0;17378.4;909.97;1.746;42.9
+TSP_48;GA;selekcja;ranking;19196.0;20858.2;1555.97;2.966;75.5
+TSP_76;GA;selekcja;turniej;125844.18;144282.74;10433.55;1.472;13.63
+TSP_76;GA;selekcja;ruletka_1f;345836.71;363251.53;14319.0;1.822;212.28
+TSP_76;GA;selekcja;ruletka_fmax;251520.68;273307.55;12330.2;1.982;127.11
+TSP_76;GA;selekcja;ranking;307019.87;313780.97;4951.31;3.19;177.23
+TSP_127;GA;selekcja;turniej;200621.25;220094.7;11685.58;1.926;43.88
+TSP_127;GA;selekcja;ruletka_1f;441840.42;461287.23;14077.34;2.24;216.89
+TSP_127;GA;selekcja;ruletka_fmax;325439.65;335842.9;10812.36;2.4;133.4
+TSP_127;GA;selekcja;ranking;376089.15;387814.85;9488.73;3.612;169.73
